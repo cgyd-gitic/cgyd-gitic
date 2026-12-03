@@ -3,7 +3,7 @@
 //    La página guardada se muestra enseguida y, a la vez, se pide la publicada: si es distinta, se guarda y la web avisa
 //    («Hay una versión nueva · Actualizar»).
 // 2) Recibe las notificaciones push. El aviso llega vacío: el texto se pide al servidor con el código propio de este dispositivo.
-var CACHE = "gc-app-v2";
+var CACHE = "gc-app-v3";               // v0.17: iconos nuevos
 var ESTATICOS = ["manifest.webmanifest", "icon-192.png", "favicon-32.png", "apple-touch-icon.png", "badge-96.png"];
 
 self.addEventListener("install", function (e) {
