@@ -73,10 +73,12 @@ function pedirAvisos(cfg) {
 }
 self.addEventListener("push", function (e) {
   e.waitUntil(leerCfg().then(pedirAvisos).then(function (lista) {
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (cs) { cs.forEach(function (c) { c.postMessage({ nuevoAviso: 1 }); }); });   // [v0.25] la campana se actualiza
     if (!lista.length) lista = [{ id: "general", titulo: "Gestión CGyAD-GITIC", texto: "Tienes avisos nuevos. Abre la app para verlos.", vista: "inicio" }];
     return Promise.all(lista.map(function (a) {
       return self.registration.showNotification(a.titulo || "Gestión CGyAD-GITIC", {
-        body: a.texto || "", icon: "icon-192.png", badge: "badge-96.png", tag: "gc-" + (a.id || "general"), silent: !!a.repetido, data: { vista: a.vista || "inicio" } });
+        body: a.texto || "", icon: "icon-192.png", badge: "badge-96.png", tag: "gc-" + (a.id || "general"), silent: !!a.repetido, lang: "es", dir: "ltr",
+        timestamp: a.fecha || Date.now(), actions: [{ action: "abrir", title: "Abrir" }], data: { vista: a.vista || "inicio" } });
     }));
   }));
 });
